@@ -1,0 +1,111 @@
+﻿
+@*Order History View*@
+
+ @model List<Order>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+            .card img {
+                width: 60px;
+                height: 60px;
+                margin-right: 10px;
+                border-radius: 5px;
+            }
+
+            .card h6 {
+                margin: 0;
+                color: #333;
+            }
+    </style>
+</head>
+<body>
+    <h2>Order History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Order Date</th>
+                <th>Products</th>
+                <th>Order Total</th>
+                <th>Order Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                // Calculate the difference between the order date and the current date
+                var daysDifference = (DateTime.Now - order.OrderDate).TotalDays;
+                // Define the threshold to consider orders as old (e.g., 7 days)
+                var oldOrderThreshold = 7;
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>@order.OrderDate.ToString("MM/dd/yyyy hh:mm tt")</td>
+                    <td>
+                        <div class="product-list">
+                            @foreach (var orderItem in order.OrderItems)
+                            {
+                                <div class="card">
+                                    <img src="@Url.Content(@orderItem.Product.ImageUrl)" alt="@orderItem.Product.Name">
+                                    <h6>@orderItem.Product.Name</h6>
+                                </div>
+                            }
+                        </div>
+                    </td>
+                    <td>₹@order.TotalPrice</td>
+                    <td>
+                        @if (daysDifference > oldOrderThreshold)
+                        {
+                            <span>Delivered</span>
+                        }
+                        else
+                        {
+                            <span>In Process</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+
+

@@ -1,0 +1,173 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@* @model List<ShopKartCapstoneMVC.Models.CartItem>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Cart</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Prodstyles.css" />
+    <style>
+        .card {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+            .card img {
+                max-width: 100px;
+                max-height: 100px;
+                margin-right: 10px;
+            }
+    </style>
+</head>
+<body>
+    <h2>Cart Contents</h2>
+
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>SubTotal</th>
+                <th></th> <!-- Empty header for the remove button -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cartItem in Model)
+            {
+                <tr>
+                    <td><img src="@Url.Content(cartItem.Product.ImageUrl)" alt="@cartItem.Product.Name" style="max-width: 100px;"></td>
+                    <td>@cartItem.Product.Name</td>
+
+                    <td>₹@cartItem.Product.Price</td>
+                    <td>
+                         @cartItem.Quantity 
+                    </td>
+                    <td>₹@(cartItem.Product.Price * cartItem.Quantity)</td>
+                    <td>
+                        <form method="post" asp-action="DeleteFromCart">
+                            <input type="hidden" name="productId" value="@cartItem.ProductId" />
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+  
+
+
+    <p>Order total: ₹@ViewData["TotalPrice"]</p>
+
+    <div style="display: flex; justify-content: space-between;">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-dark">Back</a>
+        <a asp-action="Checkout" class="btn btn-success">Checkout</a>
+        <form method="post" action="@Url.Action("ClearCart", "Cart")">
+            <button type="submit" class="btn btn-danger">Clear Cart</button>
+        </form>
+    </div>
+
+   
+</body>
+</html>
+ *@
+
+@model List<ShopKartCapstoneMVC.Models.CartItem>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Cart</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Prodstyles.css" />
+    <style>
+        .card {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+            .card img {
+                max-width: 100px;
+                max-height: 100px;
+                margin-right: 10px;
+            }
+
+        .empty-cart-img {
+            max-width: 300px;
+            max-height: 300px;
+            margin-left:480px;
+        }
+    </style>
+</head>
+<body>
+  
+
+    @if (Model.Count == 0)
+    {
+        <div>
+            <img src="~/images/EmptyCart.png" alt="Empty Cart" class="empty-cart-img" />
+        </div>
+    }
+    else
+    {
+        <h2>Cart Contents</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>SubTotal</th>
+                    <th></th> <!-- Empty header for the remove button -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cartItem in Model)
+                {
+                    <tr>
+                        <td><img src="@Url.Content(cartItem.Product.ImageUrl)" alt="@cartItem.Product.Name" style="max-width: 100px;"></td>
+                        <td>@cartItem.Product.Name</td>
+                        <td>₹@cartItem.Product.Price</td>
+                        <td>@cartItem.Quantity</td>
+                        <td>₹@(cartItem.Product.Price * cartItem.Quantity)</td>
+                        <td>
+                            <form method="post" asp-action="DeleteFromCart">
+                                <input type="hidden" name="productId" value="@cartItem.ProductId" />
+                                <button type="submit" class="btn btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <p>Order total: ₹@ViewData["TotalPrice"]</p>
+
+        <div style="display: flex; justify-content: space-between;">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-dark">Back</a>
+            <a asp-action="Checkout" class="btn btn-success">Checkout</a>
+            <form method="post" action="@Url.Action("ClearCart", "Cart")">
+                <button type="submit" class="btn btn-danger">Clear Cart</button>
+            </form>
+        </div>
+    }
+
+   
+</body>
+</html>

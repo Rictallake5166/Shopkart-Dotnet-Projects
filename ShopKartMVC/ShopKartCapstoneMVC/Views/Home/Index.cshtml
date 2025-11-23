@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS CDN -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!-- Bootstrap JavaScript CDN -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <style>
+        .carousel-item {
+            height: 400px; /* Set carousel item height to full viewport height */
+        }
+
+
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5); /* Add a semi-transparent black background to the caption */
+            color: black; /* Set text color to white */
+            position: absolute; /* Position the caption absolutely */
+            bottom: 10px; /* Position the caption at the bottom of the carousel item */
+            left: 0; /* Align the caption to the left */
+            width: 100%; /* Make the caption full width */
+            padding: 20px; /* Add padding to the caption */
+            text-align: center; /* Center-align the text */
+        }
+
+
+
+        .banner-container {
+            width: 100%; /* Adjust width as needed */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            /*  background-color: #1c4c9c; */
+        }
+
+        .banner-card {
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            cursor: pointer; /* Indicate it's clickable */
+            width: 1080px;
+            background-image: url('/Images/ShopKart Plusss.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+        }
+
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <br />
+    <div class="text-center">
+
+
+
+
+        <div class="container" style="max-height: 380px; overflow: hidden;">
+            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <a href="@Url.Action("Dailyneeds", "ProductCategories", new { ProductCategoryId = 1 })">
+                            <img class="d-block w-100" src="~/Images/Dailyneeds2.png" alt="Daily Needs">
+                        </a>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color:white;">Dailyneeds</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="@Url.Action("Grocery", "ProductCategories", new { ProductCategoryId = 2 })">
+                            <img class="d-block w-100" src="~/Images/Groceries2.png" alt="Grocery">
+                        </a>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color:white" ;>Grocery</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="@Url.Action("Fashion", "ProductCategories", new { ProductCategoryId = 3 })">
+                            <img class="d-block w-100" src="~/Images/Fashion2.png" alt="Fashion">
+                        </a>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color:white" ;>Fashion</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="@Url.Action("Sports", "ProductCategories", new { ProductCategoryId = 4 })">
+                            <img class="d-block w-100" src="~/Images/Sports2.png" alt="Sports">
+                        </a>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color:white" ;>Sports</h5>
+                        </div>
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+        <br />
+
+        <div class="banner-container">
+            <a asp-controller="ShopKartPlus" asp-action="Index" class="banner-card">
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

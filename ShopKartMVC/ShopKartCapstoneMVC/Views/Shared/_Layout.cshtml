@@ -1,0 +1,380 @@
+﻿@* <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopKartCapstoneMVC</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ShopKartCapstoneMVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ShopKartCapstoneMVC</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="ProductCategories" asp-action="DailyNeeds">DailyNeeds</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <partial name = "_LoginPartial" />
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - ShopKartCapstoneMVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> 
+ *@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopKart</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ShopKart.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+          integrity="sha512-yoxnV6knK1ISlO5J4I5Xk1OdYGp2GaVM+ZpvfFmcDP7SyhlgrtWd/ukYG/46Amuylj/O2E1zH+0tk3PG++MPow=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <script src="https://kit.fontawesome.com/36dd830555.js" crossorigin="anonymous"></script>
+    <style>
+        .navbar {
+            background-color: yellow;
+        }
+
+        .navbar-nav .nav-item:hover {
+            color: #6c757d !important;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+            .navbar-nav .nav-link {
+                color: black;
+            }
+
+        .search-container {
+            color: black;
+        }
+        /* CSS for search input */
+        .search-container {
+            position: relative;
+            /* Make the container position relative */
+            margin-right: 10px;
+            /* Add some margin to the right for spacing */
+        }
+
+        .foo {
+            color: black;
+        }
+
+        input[type="text"] {
+            padding: 8px 30px 8px 10px;
+            /* Add padding to the input (left padding for the icon) */
+            border: 1px solid #ced4da;
+            /* Add a border */ border-radius: 4px;
+            /* Add border-radius for rounded corners */
+            transition: border-color 0.2s;
+            /* Smooth transition for border color change */
+            width: 200px; /* Set width for the input */
+        }
+
+            input[type="text"]:focus {
+                border-color: #007bff;
+                /* Change border color on focus */
+                outline: none;
+                /* Remove default outline */
+            }
+
+            input[type="text"]::placeholder {
+                color: #6c757d;
+                /* Set placeholder text color */
+            }
+
+        .search-icon {
+            position: absolute; /* Set the position to absolute */
+            right: 10px; /* Adjust the position from the right */
+            top: 50%; /* Center vertically */
+            transform: translateY(-50%); /* Center vertically */
+            color: #6c757d; /* Set icon color */
+            pointer-events: none; /* Disable pointer events for the icon */
+        }
+
+        .navb2 {
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* footer */
+
+        footer .bottom-nav {
+            padding: 20px 0;
+            background-color: black;
+        }
+
+            footer .bottom-nav .container {
+                max-width: 955px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            footer .bottom-nav ul {
+                list-style: none;
+            }
+
+                footer .bottom-nav ul li a {
+                    color: #E0E0E0;
+                    font-size: 15px;
+                    letter-spacing: 0.4px;
+                    line-height: 22px;
+                    margin-top: 0;
+                    margin-bottom: 10px;
+                    text-decoration: none;
+                    display: block;
+                }
+
+                    footer .bottom-nav ul li a:hover {
+                        color: #3E50E5;
+                    }
+
+                footer .bottom-nav ul li.list-title {
+                    font-size: 20px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    line-height: 26px;
+                    margin-top: 0;
+                    margin-bottom: 20px;
+                    color: #FFF;
+                }
+
+        footer .copyright-text {
+            color: white;
+            background-color: #2B2B2B;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            letter-spacing: 0.4px;
+            line-height: 22px;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure the wrapper stretches to at least the height of the viewport */
+        }
+
+        .content {
+            flex: 1; /* Allow the content to grow to fill available space */
+        }
+
+        .search{
+            border-style:solid;
+            border-color:darkgoldenrod;
+            border-radius:50px;
+        }
+
+        .fa-solid.fa-heart:hover {
+            color: red; /* Change the color to red when hovering */
+        }
+
+        .fas.fa-shopping-cart:hover {
+            color: goldenrod; /* Change the color to goldenrod when hovering */
+        }
+
+        .fa-solid.fa-user:hover{
+            color: dodgerblue;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+    <header>
+        :
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3" style="background-color:#121921;">
+            <div class="container-fluid">
+                <a class="navbar-brand text-white navb2" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-cart-plus text-warning"></i>
+                    ShopKart
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <form asp-action="Search" asp-controller="ProductCategories" method="get">
+                                    <div class="search-container">
+                                   <input type="text" class="search" name="searchTerm" placeholder="Search Products" /> 
+                                    <i class="fas text-dark  fa-search search-icon"></i>
+                                </div>
+                            </form>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"> Shop by Category </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="ProductCategories" asp-action="DailyNeeds">Daily Needs</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="ProductCategories" asp-action="Grocery">Groceries</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="ProductCategories" asp-action="Fashion">Fashion</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="ProductCategories" asp-action="Sports">Sports</a></li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2 text-white" asp-area="" asp-controller="Account" asp-action="EditProfile">
+                                <i class="fa-solid fa-user"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2 text-white" asp-area="" asp-controller="Cart" asp-action="ViewCart">
+                                <!-- Cart icon --> <i class="fas fa-shopping-cart"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2 text-white" asp-area="" asp-controller="Wishlist" asp-action="GetUserCart">
+                                    <i class="fa-solid fa-heart"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <partial name="_LoginPartial" />
+        </nav>
+    </header>
+
+
+    <div class="container content">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+
+
+    <footer>
+        <div class="bottom-nav">
+            <div class="container">
+                <ul>
+                    <li class="list-title">Categories</li>
+                    <li>
+                        <a asp-controller="ProductCategories" asp-action="DailyNeeds">
+                            @*  <i class="fa-solid fa-pump-soap" style="color: #ffffff;"></i> *@
+                            Daily Needs
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="ProductCategories" asp-action="Grocery">
+                            @*  <i class="fa-solid fa-bag-shopping" style="color: #ffffff;"></i> *@
+                            Grocery
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="ProductCategories" asp-action="Fashion">
+                            @*  <i class="fa-solid fa-shirt" style="color: #ffffff;"></i> *@
+                            Fashion
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="ProductCategories" asp-action="Sports">
+                            @* <i class="fa-solid fa-baseball-bat-ball" style="color: #ffffff;"></i> *@
+                            Sports
+                        </a>
+                    </li>
+                </ul>
+
+                <ul>
+                    <li class="list-title">User</li>
+                    <li><a asp-controller="Account" asp-action="EditProfile">User Profile</a></li>
+                    <li><a asp-controller="OrderHistory" asp-action="Index">Order History</a></li>
+                    <li><a asp-controller="Wishlist" asp-action="GetUserCart">Wishlist</a></li>
+                </ul>
+
+                <ul>
+                    <li class="list-title">Social Media</li>
+                    <li>
+                        <a href="https://www.facebook.com/">
+                            <i class="fa-brands fa-facebook" style="color: #ffffff;"></i>
+                            Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/?hl=en">
+                            <i class="fa-brands fa-instagram" style="color: #ffffff;"></i>
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://twitter.com/?lang=en-in">
+                            <i class="fa-brands fa-twitter" style="color: #ffffff;"></i>
+                            Twitter
+                        </a>
+                    </li>
+                </ul>
+
+                <ul>
+                    <li class="list-title">Customer Service</li>
+                    <li><a asp-controller="Cart" asp-action="ContactUs">Contact Us</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                    <li><a asp-controller="Extras" asp-action="Index">FAQ's</a></li>
+                    <li><a asp-controller="Locations" asp-action="Index">Store Locator</a></li>
+                </ul>
+
+            </div>
+        </div>
+        <div class="copyright-text">
+            ShopKart-2024 &copy; All Rights Reserved
+        </div>
+    </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+

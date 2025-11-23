@@ -1,0 +1,186 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Prodstyles.css" />
+    <style>
+        .card {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+            .card img {
+                width: 220px;
+                height: auto;
+                margin-right: 10px;
+            }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-button {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            color: #495057;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+            margin: 0 5px; /* Add margin to the buttons */
+        }
+
+            .quantity-button:hover {
+                background-color: #e9ecef;
+            }
+
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            padding: 0 10px;
+            border: 1px solid #ced4da;
+            border-radius: 3px;
+            font-size: 16px;
+            text-align: center;
+            margin-right: 5px; /* Add margin to the right of the input */
+        }
+
+        .add-to-cart-button {
+            margin-top: 10px; /* Add margin-top to create space between the quantity control and the button */
+        }
+    </style>
+</head>
+<body>
+    <h3>Products in "Sports" category:</h3>
+
+
+    <form id="sortForm" asp-controller="ProductCategories" asp-action="Sports" method="get">
+        <label for="sortOrder">Filter:</label>
+        <select name="sortOrder" id="sortOrder">
+            <option>Price</option>
+            <option value="PriceAsc">Price low to high</option>
+            <option value="PriceDesc">Price high to low</option>
+        </select>
+    </form>
+
+    <br />
+
+    @foreach (var product in Model)
+    {
+        <div class="card">
+            <img src="@Url.Content(@product.ImageUrl)" alt="@product.Name">
+            <div>
+                <h2><b>@product.Name</b></h2>
+                <p>@product.Description</p>
+                <div>
+                    <p style="display: inline-block; margin-right: 50px;">Price:</p>
+                    <p style="display: inline-block; margin-left: 80px;">₹@product.Price</p>
+                </div>
+
+                <div>
+                    <p style="display: inline-block; margin-right: 30px;">Quantity In Stock:</p>
+                    <p style="display: inline-block; margin-left: 20px;">@product.QuantityInStock</p>
+                </div>
+
+
+               @*  <form method="post" action="@Url.Action("AddToCart", "Cart")">
+                    <input type="hidden" name="productId" value="@product.ProductId" />
+
+                    <div class="quantity-control">
+                        <label for="quantity_@product.ProductId">Quantity:</label>
+                        <button type="button" class="quantity-button minus-button" style="margin-left: 100px;">-</button>
+                        <input type="number" id="quantity_@product.ProductId" name="quantity" class="quantity-input" value="1" min="1" max="100" />
+                        <button type="button" class="quantity-button plus-button">+</button>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button type="submit" value="Add to cart" class="btn btn-primary"> <i class="fas fa-shopping-cart"></i>     Add to cart</button>
+                    </div>
+
+                </form>
+                <form method="post" action="@Url.Action("AddItem", "WishList")">
+                    <input type="hidden" name="productId" value="@product.ProductId" />
+
+
+                    <div style="margin-top: 20px;">
+                        <button type="submit" value="Add to WishList" class="btn btn-warning"> <i class="fa-solid fa-heart"></i>     Add to WishList</button>
+                    </div>
+
+                </form> *@
+
+                <div>
+                    <form method="post" action="@Url.Action("AddToCart", "Cart")">
+                        <input type="hidden" name="productId" value="@product.ProductId" />
+
+                        <div class="quantity-control">
+                            <label for="quantity_@product.ProductId">Quantity:</label>
+                            <button type="button" class="quantity-button minus-button" style="margin-left: 100px;">-</button>
+                            <input type="number" id="quantity_@product.ProductId" name="quantity" class="quantity-input" value="1" min="1" max="100" />
+                            <button type="button" class="quantity-button plus-button">+</button>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <button type="submit" value="Add to cart" class="btn btn-dark"> <i class="fas fa-shopping-cart"></i> Add to cart</button>
+                        </div>
+
+                    </form>
+
+
+                    <form method="post" style="display: inline-block; margin-right: 20px;" action="@Url.Action("AddItem", "WishList")">
+                        <input type="hidden" name="productId" value="@product.ProductId" />
+
+
+                        <div style="margin-top: 20px;">
+                            <button type="submit" value="Add to WishList" class=" btn btn-dark"> <i class="fa-solid fa-heart"></i> Wishlist </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script>
+
+        document.getElementById('sortOrder').addEventListener('change', function () {
+            // var selectedValue = this.value;
+            // console.log('selected value', selectedValue);
+            // window.location.href = '/ProductCategory/Sports/?sortOrder=' + selectedValue;
+            document.getElementById('sortForm').submit();
+        });
+
+        function addToCart(url) {
+            var productId = url.split("=")[1];
+            var quantity = document.getElementById('quantity_' + productId).value;
+
+            if (parseInt(quantity) > 0) {
+                window.location.href = url + '&quantity=' + quantity;
+            } else {
+                alert("Please enter a valid quantity greater than 0.");
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            quantityInputs.forEach(function (input) {
+                const plusButton = input.parentNode.querySelector('.plus-button');
+                const minusButton = input.parentNode.querySelector('.minus-button');
+                plusButton.addEventListener('click', function () { input.stepUp(); });
+                minusButton.addEventListener('click', function () {
+                    input.stepDown();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

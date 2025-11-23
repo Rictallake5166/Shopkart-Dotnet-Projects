@@ -1,0 +1,520 @@
+﻿@* 
+@model List<ShopKartCapstoneMVC.Models.CartItem>
+
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Prodstyles.css" />
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Checkout</title>
+    <style>
+
+        body {
+            margin-bottom: 90px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+            .cart-item img {
+                max-width: 100px;
+                max-height: 100px;
+                margin-right: 10px;
+            }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-image {
+            max-width: 100px;
+            margin-right: 20px;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .progress-line {
+            top: 90%;
+            flex: 1;
+            height: 2px;
+            background-color: #ccc;
+            margin-left: 0;
+        }
+
+        .progress-step.completed {
+            background-color: blue;
+        }
+
+        .progress-line.completed {
+            background-color: blue;
+        }
+
+        .star {
+            color: red;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="container">
+
+        <div class="progress-tracker">
+
+
+            <div class="progress-step completed" style="color:white;">1</div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" style="color:white;">2</div>
+
+
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" style="color:white;">3</div>
+
+
+
+        </div>
+
+        <div class="row">
+
+
+            <h4>Checkout</h4>
+
+            <div class="col-md-8">
+
+                @if (Model.Count == 0)
+
+                {
+
+                    <p>Your cart is empty.</p>
+
+                }
+
+                else
+
+                {
+
+                    @foreach (var item in Model)
+
+                    {
+
+                        <div class="cart-item">
+
+                            <div class="product-info">
+
+                                <img src="@Url.Content(@item.Product.ImageUrl)" alt="@item.Product.Name">
+
+                                <div>
+
+                                    <h4>@item.Product.Name</h4>
+
+                                    <p>Price: ₹@item.Product.Price</p>
+
+                                    <p>Quantity: @item.Quantity</p>
+
+                                    <p>Subtotal: ₹@(item.Product.Price * item.Quantity)</p>
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+
+                    }
+
+                }
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">Order Summary</h4>
+
+
+                        <p>Total Price: ₹@ViewData["TotalPrice"]</p>
+
+                        <form id="checkout-form" action="/OrderPlaced" method="get">
+
+                            <div class="form-group">
+
+                                <label for="shippingAddress">Shipping Address: <span class="star">*</span></label>
+
+                                <textarea class="form-control" id="shippingAddress" name="shippingAddress" required></textarea>
+
+                                <span id="shippingAddressError" class="text-danger"></span>
+                            </div>
+
+
+                            <a id="placeOrderButton" asp-controller="Cart" asp-action="Payment" class="btn btn-dark btn-block">Place Order</a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var placeOrderButton = document.getElementById('placeOrderButton');
+            var shippingAddressInput = document.getElementById('shippingAddress');
+            var shippingAddressError = document.getElementById('shippingAddressError');
+            placeOrderButton.addEventListener('click', function (event) {
+                // Validate shipping address (simple check for a non-empty value)
+                if (shippingAddressInput.value.trim() === '') {
+                    shippingAddressError.textContent = 'Please enter a valid shipping address.';
+                    event.preventDefault();
+                    // Prevent the anchor link from executing
+                } else {
+                    shippingAddressError.textContent = '';
+                    // Clear any previous error message
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+ *@
+
+@model List<ShopKartCapstoneMVC.Models.CartItem>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Prodstyles.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Checkout</title>
+    <style>
+        body {
+            margin-bottom: 90px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+            .cart-item img {
+                max-width: 100px;
+                max-height: 100px;
+                margin-right: 10px;
+            }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-image {
+            max-width: 100px;
+            margin-right: 20px;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .progress-line {
+            top: 90%;
+            flex: 1;
+            height: 2px;
+            background-color: #ccc;
+            margin-left: 0;
+        }
+
+        .progress-step.completed {
+            background-color: blue;
+        }
+
+        .progress-line.completed {
+            background-color: blue;
+        }
+
+        .star {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container">
+
+        <div class="progress-tracker">
+
+
+            <div class="progress-step completed" style="color:white;">1</div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" style="color:white;">2</div>
+
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" style="color:white;">3</div>
+
+        </div>
+
+        <div class="row">
+
+
+            <h4>Checkout</h4>
+
+            <div class="col-md-8">
+
+                @if (Model.Count == 0)
+
+                {
+
+                    <p>Your cart is empty.</p>
+
+                }
+
+                else
+
+                {
+
+                    @foreach (var item in Model)
+
+                    {
+
+                        <div class="cart-item">
+
+                            <div class="product-info">
+
+                                <img src="@Url.Content(@item.Product.ImageUrl)" alt="@item.Product.Name">
+
+                                <div>
+
+                                    <h4>@item.Product.Name</h4>
+
+                                    <p>Price: ₹@item.Product.Price</p>
+
+                                    <p>Quantity: @item.Quantity</p>
+
+                                    <p>Subtotal: ₹@(item.Product.Price * item.Quantity)</p>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    }
+
+                }
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">Order Summary</h4>
+
+
+                        <p>Total Price: ₹@ViewData["TotalPrice"]</p>
+
+                        <p>Please enter yor shipping address here:</p>
+
+                        <form id="checkout-form" action="/OrderPlaced" method="get">
+                         
+                            <div class="form-group">
+
+                                <label for="doorNumber">Door Number: <span class="star">*</span></label>
+                                <input type="text" class="form-control" id="doorNumber" name="doorNumber">
+                                <span id="doorAddressError" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="landmark">Landmark:</label>
+                                <input type="text" class="form-control" id="landmark" name="landmark">
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="streetAddress">Street Address: <span class="star">*</span></label>
+                                <input type="text" class="form-control" id="streetAddress" name="streetAddress">
+                                <span id="streetAddressError" class="text-danger"></span> <!-- Error message for street address -->
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="city">City: <span class="star">*</span></label>
+                                <input type="text" class="form-control" id="city" name="city">
+                                <span id="cityError" class="text-danger"></span> <!-- Error message for city -->
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="state">State: <span class="star">*</span></label>
+                                <input type="text" class="form-control" id="state" name="state">
+                                <span id="stateError" class="text-danger"></span> <!-- Error message for state -->
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="pincode">Pincode: <span class="star">*</span></label>
+                                <input type="text" class="form-control" id="pincode" name="pincode">
+                                <span id="pincodeError" class="text-danger"></span> <!-- Error message for pincode -->
+                            </div>
+
+                            <button type="submit" asp-controller="Cart" asp-action="Payment" class="btn btn-dark text-white btn-block" style="background-color: black; color: white;">Place Order</button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var checkoutForm = document.getElementById('checkout-form');
+            var doorAddressInput = document.getElementById('doorNumber');
+            var streetAddressInput = document.getElementById('streetAddress');
+            var cityInput = document.getElementById('city');
+            var stateInput = document.getElementById('state');
+            var pincodeInput = document.getElementById('pincode');
+            var streetAddressError = document.getElementById('streetAddressError');
+            var cityError = document.getElementById('cityError');
+            var stateError = document.getElementById('stateError');
+            var pincodeError = document.getElementById('pincodeError');
+
+            checkoutForm.addEventListener('submit', function (event) {
+                // Reset error messages
+                streetAddressError.textContent = '';
+                cityError.textContent = '';
+                stateError.textContent = '';
+                pincodeError.textContent = '';
+
+                var isValid = true;
+
+                // Validate Door Number
+                if (doorAddressInput.value.trim() === '') {
+                    doorAddressError.textContent = 'Please enter a valid Door Number.';
+                    isValid = false;
+                }
+
+
+                // Validate street address
+                if (streetAddressInput.value.trim() === '') {
+                    streetAddressError.textContent = 'Please enter a valid street address.';
+                    isValid = false;
+                }
+
+                // Validate city
+                if (cityInput.value.trim() === '') {
+                    cityError.textContent = 'Please enter a valid city.';
+                    isValid = false;
+                }
+
+                // Validate state
+                if (stateInput.value.trim() === '') {
+                    stateError.textContent = 'Please enter a valid state.';
+                    isValid = false;
+                }
+
+                // Validate pincode
+                if (!pincodeInput.value.match(/^\d{6}$/)) {
+                    pincodeError.textContent = 'Please enter a valid 6-digit pincode.';
+                    isValid = false;
+                }
+
+                // Prevent form submission if any field is invalid
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
+
+

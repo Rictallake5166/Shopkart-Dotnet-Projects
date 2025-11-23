@@ -1,0 +1,179 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmation - ShopKart</title>
+
+
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        .container1 {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+        }
+
+        .hello {
+            padding: 30px, 30px, 30px,30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            color: green; /* Blue color */
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+
+        h2 {
+            font-size: 24px;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+
+        h3 {
+            font-size: 18px;
+            padding-left: 20px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+
+        h4 {
+            font-size: 16px;
+            padding-left: 20px;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* margin-bottom: 60px; */
+        }
+
+        .progress-line {
+            top: 90%;
+            flex: 1;
+            height: 2px;
+            background-color: #ccc;
+            margin-left: 0;
+        }
+
+        .progress-step.completed {
+            background-color: blue;
+        }
+
+        .progress-line.completed {
+            background-color: blue;
+        }
+
+        /* .progress-text1 {
+                    margin-top: 50px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    font-size: 14px;
+                }
+
+                .progress-text2 {
+                    margin-top: 50px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    font-size: 14px;
+                }
+
+                .progress-text3 {
+                    margin-top: 50px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    font-size: 14px;
+                }  */
+
+    </style>
+
+</head>
+
+<body>
+    <div class="progress-tracker">
+
+
+        <div class="progress-step completed" style="color: white;">1</div>
+
+
+        <div class="progress-line completed"></div>
+
+        <div class="progress-step completed" style="color: white;">2</div>
+
+
+        <div class="progress-line completed"></div>
+
+        <div class="progress-step completed" style="color: white;">3</div>
+
+
+    </div>
+    <div class="container1">
+
+        <div class="hello">
+            <h1><strong>Order Confirmed</strong></h1>
+
+            <h2>Thank You for Shopping with ShopKart</h2>
+
+            <h3>Your order has been successfully placed and confirmed!</h3>
+
+            <h4>Your item(s) will be carefully prepared and shipped out promptly.</h4>
+
+            <h4>Should you have any questions or concerns, please feel free to contact our <a asp-controller="Cart" asp-action="ContactUs">customer support team.</a></h4>
+
+            <img class="d-block w-100" src="~/Images/Spor/Overnight_Delivery.jpg" alt="Fast Delivery">
+
+            <a href="@Url.Action("Index", "Home")" class="btn btn-dark" style="margin-left:20px;">Back</a>
+        </div>
+
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,355 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* <!DOCTYPE html>
+<html>
+<head>
+    <title>Shopkart Plus Features</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f8f8f8; /* Light gray background */
+            background-image: url('/Images/ShopKart Plus.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .h11 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: yellow;
+        }
+
+        .details-card {
+            background-color: lightgrey;
+            opacity: 1.0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 40px auto; /* Centers the card */
+        }
+
+        .feature-section {
+            margin-bottom: 30px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .feature-list {
+            list-style-type: disc; /* Use bullet points */
+            margin-left: 30px;
+        }
+
+        .btn1 {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            margin-left: 50px;
+        }
+
+            .btn1:hover {
+                background-color: #0056b3;
+            }
+    </style>
+</head>
+<body>
+
+    <h1 class="h11">Coming Soon!</h1>
+
+    <div class="details-card">
+        <div class="feature-section">
+            <h1>Explore ShopKart Plus!</h1>
+            <div class="feature-title">Free & Expedited Shipping</div>
+            <ul class="feature-list">
+                <li>Unlimited free shipping on all eligible orders</li>
+                <li>Get your orders delivered in as fast as 2 days</li>
+            </ul>
+        </div>
+
+        <div class="feature-section">
+            <div class="feature-title">Exclusive Deals and Discounts</div>
+            <ul class="feature-list">
+                <li>Shopkart Plus members get access to special sales events</li>
+                <li>Enjoy member-only discounts on top brands</li>
+            </ul>
+        </div>
+
+        <div class="feature-section">
+            <div class="feature-title">Priority Customer Support</div>
+            <ul class="feature-list">
+                <li>Skip the queue and get help from dedicated support agents</li>
+                <li>Resolve issues quickly and efficiently</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <input type="email" placeholder="Enter your email for updates">
+            <button type="submit" onclick="emailAlert()">Notify Me</button>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index", "Home")" class="btn1 btn-primary">Back</a>
+
+    <script>
+        function emailAlert() {
+            var emailInput = document.querySelector("input[type='email']"); // Get the email input element
+            var email = emailInput.value;
+
+            if (email.trim() === "") {  // Check if the email is empty after trimming whitespace
+                alert("Please enter your email address.");
+            } else {
+                alert("Thank you for your interest! We'll notify you when Shopkart Plus launches.");
+            }
+        }
+    </script>
+
+</body>
+</html> *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Insurance Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha256-DAdQFaGBt6AsvA/1Mh9sK0v7MsMk/s7WcsS66q6MPFY=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="~/css/StyleSheet.css" asp-append-version="true" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: floralwhite;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+
+
+
+        section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: #121921;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            text-align: center;
+            text-decoration: none;
+            background-color: #121921;
+            color: #fff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+            .cta-button:hover {
+                background-color: #121921;
+            }
+
+        .insurance-services {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+
+        .insurance-service {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fff;
+            transition: transform 0.3s ease-in-out;
+        }
+
+            .insurance-service:hover {
+                transform: scale(1.05);
+            }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .service-image {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            height: 60PX;
+        }
+
+        /* Styles for Newsletter Section */
+        section.newsletter {
+            background: white;
+            max-width: 955px;
+            text-align: center;
+            padding: 40px 0;
+            margin: 80px auto;
+        }
+
+            section.newsletter h3 {
+                font-weight: normal;
+                font-size: 24px;
+                line-height: 42px;
+                letter-spacing: 0.6px;
+                margin-top: 0;
+                margin-bottom: 10px;
+            }
+
+            section.newsletter p {
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 24px;
+                letter-spacing: 0.4px;
+                margin-top: 0;
+                margin-bottom: 20px;
+            }
+
+            section.newsletter form {
+                display: flex;
+                justify-content: center;
+            }
+
+        .sub_ip {
+            border-radius: 60px 0 0 60px; /* Adjust the values to your preference */
+            height: 50px;
+            width: 40%; /* Adjust the width as needed */
+            box-sizing: border-box;
+            border: 1px solid #121921;
+            padding: 0 10px; /* Add padding for better appearance */
+        }
+
+        .subscribe {
+            height: 50px;
+            width: 10%; /* Adjust the width as needed */
+            box-sizing: border-box;
+            border-radius: 0 60px 60px 0;
+            background-color: #121921;
+            border: 1px solid #121921;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            font-size: 14px;
+        }
+
+            .subscribe:hover {
+                background-color: #FFFFFF;
+                color: #121921;
+                border: 1px solid #121921;
+            }
+    </style>
+</head>
+<body>
+
+
+    <section>
+        <div class="main-content">
+            <h1>Coming Soon!</h1>
+            <h2>Explore ShopKart Plus</h2>
+
+
+            <div class="insurance-services">
+                <div class="insurance-service">
+                    <i class="service-icon fas fa-truck-fast"></i>
+                    <h4>Expedited and Free Shipping</h4>
+                    @*  <img class="service-image" src="@Url.Content("~/Images/th.jfif")" alt="Home Insurance"> *@
+                    <p>
+                        Unlimited free shipping on all eligible orders
+                    </p>
+                    <p>
+                        Get your orders delivered in as fast as 2 days
+                    </p>
+                </div>
+
+                <div class="insurance-service">
+                    <i class="service-icon fas fa-tags"></i>
+                    <h4>Exclusive Deals and Discounts</h4>
+                    @* <img class="service-image" src="@Url.Content("~/Images/th (1).jfif")"> *@
+                    <p>
+                        Shopkart Plus members get access to special sales events
+                    </p>
+                    <p>
+                        Enjoy member-only discounts on top brands
+                    </p>
+                </div>
+
+                <div class="insurance-service">
+                    <i class="service-icon fas fa-users"></i>
+                    <h4>Priority Customer Support</h4>
+                    @* <img class="service-image" src="@Url.Content("~/Images/th (2).jfif")" alt="Travel Insurance"> *@
+                    <p>
+                        Skip the queue and get help from dedicated support agents
+
+
+                    </p>
+                    <p>
+                        Resolve issues quickly and efficiently
+                    </p>
+                </div>
+            </div>
+            <br />
+        </div>
+
+
+    </section>
+
+    <!-- Newsletter Signup Section -->
+    <section id="newsletter" class="newsletter">
+        <h3>Newsletter signup</h3>
+        <p>Subscribe now to know about updates regarding shopkart plus!</p>
+        <form>
+            <input class="sub_ip" type="email" name="email" placeholder="Your email...">
+            <button class="subscribe" type="submit" onclick="emailAlert()">Subscribe</button>
+        </form>
+    </section>
+    </div>
+
+    <script>
+        function newsletter_() {
+            alert("Thank you, from now on you'll get daily updates");
+        }
+
+
+        function emailAlert() {
+            var emailInput = document.querySelector("input[type='email']"); // Get the email input element
+            var email = emailInput.value;
+
+            if (email.trim() === "") {  // Check if the email is empty after trimming whitespace
+                alert("Please enter your email address.");
+            } else {
+                alert("Thank you for your interest! We'll notify you when Shopkart Plus launches.");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+
